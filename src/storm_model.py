@@ -1,4 +1,4 @@
-"""
+﻿"""
 MAX BUILD - modeling + evaluation (reads features_all.parquet + omni_all.parquet).
 Two products, reported separately and honestly (strict, causal, per-storm):
   NOWCAST  : density at t from drivers at t (real-time specification / assimilation).
@@ -10,7 +10,7 @@ skill = 1 - ML_RMSE/NRLMSIS_RMSE (log10). general vs STORM (Dst<=-50) separate.
 import os, warnings
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
-ROOT=r"C:\Users\Kemal\Desktop\storm-ai-nowcast"; DATA=os.path.join(ROOT,"data")
+ROOT=r"."; DATA=os.path.join(ROOT,"data")
 import lightgbm as lgb
 from sklearn.ensemble import HistGradientBoostingRegressor as HGB
 
@@ -110,3 +110,4 @@ def run_forecast(H=72):
 if __name__=="__main__":
     run_nowcast()
     run_forecast(72)
+

@@ -1,4 +1,4 @@
-"""
+﻿"""
 ENGINEERING AN IMPROVEMENT (not reproduction): physics-informed storm drivers.
 Hypothesis: storm-time density failure comes from (1) using crude ap instead of the
 solar-wind COUPLING function (Joule heating), and (2) ignoring the delayed/damped
@@ -10,7 +10,7 @@ import os, warnings
 import numpy as np, pandas as pd
 from scipy.signal import lfilter
 warnings.filterwarnings("ignore")
-ROOT=r"C:\Users\Kemal\Desktop\storm-ai-nowcast"; DATA=os.path.join(ROOT,"data")
+ROOT=r"."; DATA=os.path.join(ROOT,"data")
 import lightgbm as lgb
 rmse=lambda a,b: float(np.sqrt(np.mean((a-b)**2)))
 
@@ -73,3 +73,4 @@ mP=run(BASE+cpl,"BASE + PHYSICS")
 imp=sorted(zip(BASE+cpl,mP.feature_importances_),key=lambda x:-x[1])
 print("  top physics feats:", [(k,int(v)) for k,v in imp if k in cpl][:6])
 print("  (positive STORM delta => the coupling physics genuinely helps)")
+

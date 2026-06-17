@@ -1,4 +1,4 @@
-"""
+﻿"""
 MAX BUILD - data preparation + feature/baseline cache (run once).
 Loads ALL 6 missions (CHAMP, GRACE-A, GRACE-FO, GOCE, Swarm A/B/C), merges OMNI drivers
 (causal, backward), 60-day history, NRLMSIS baseline -> caches to features_all.parquet.
@@ -7,7 +7,7 @@ Robust loader: POD products = 9 cols; ACC products >=11 cols (uses col9 density 
 import glob, os, warnings
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
-ROOT=r"C:\Users\Kemal\Desktop\storm-ai-nowcast"; DATA=os.path.join(ROOT,"data"); STEP=30
+ROOT=r"."; DATA=os.path.join(ROOT,"data"); STEP=30
 
 SATS={"champ":[("CHAMP","CH_DNS_")],
       "grace":[("GRACE","GA_DNS_")],
@@ -86,3 +86,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Final model + publication figures + headline metrics for the writeup/repo.
 Density SPECIFICATION (estimate given observed drivers), multi-mission, strict OOS.
 """
@@ -6,8 +6,8 @@ import os, warnings
 import numpy as np, pandas as pd
 from scipy.signal import lfilter
 warnings.filterwarnings("ignore")
-ROOT=r"C:\Users\Kemal\Desktop\storm-ai-nowcast"; DATA=os.path.join(ROOT,"data")
-FIG=os.path.join(ROOT,"repo","figures"); os.makedirs(FIG,exist_ok=True)
+ROOT=r"."; DATA=os.path.join(ROOT,"data")
+FIG=os.path.join(ROOT,"figures"); os.makedirs(FIG,exist_ok=True)
 import lightgbm as lgb
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 rmse=lambda a,b: float(np.sqrt(np.mean((a-b)**2)))
@@ -79,3 +79,4 @@ plt.xlabel("LightGBM importance"); plt.title("Physics drivers: 12-24h coupling a
 plt.savefig(os.path.join(FIG,"fig3_timescale.png"),dpi=130); plt.close()
 print("  saved 3 figures ->", FIG)
 print("  per-storm improved:", sum(v>0 for v in val), "/", len(val))
+
